@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tag Project — 19+ Private</title>
+  <link rel="icon" type="image/png" href="icon.PNG">
+  <link rel="apple-touch-icon" href="icon.PNG">
+  <style>
+    :root {
+      --bg-body: #0d0912; --bg-card: #191224; --bg-btn: #231933; --bg-btn-hover: #302246;
+      --bg-input: #09060d; --border: #36264d; --border-strong: #4d366e; --accent: #e11d48;
+      --accent-hover: #fb7185; --accent-bg: rgba(225, 29, 72, 0.22); --accent-border: #fb7185;
+      --text-main: #f8fafc; --text-sub: #a89bb8; --text-dim: #736585; --green: #34d399;
+      --rose: #fda4af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; min-height: 100vh; background: var(--bg-body); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; line-height: 1.4; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .top-sticky-wrap { position: sticky; top: 0; z-index: 30; background: rgba(18, 12, 26, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #be123c, #7e22ce); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #fff; flex-shrink: 0; }
+    .brand-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .brand-title span.accent { color: var(--accent-hover); }
+    .brand-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-bg); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.45); }
+    .brand-sub { font-size: 11px; font-family: ui-monospace, monospace; color: var(--text-sub); margin-top: 1px; }
+    .search-row { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 240px; max-width: 620px; }
+    .search-wrap { position: relative; flex: 1; min-width: 120px; }
+    .search-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 30px 8px 11px; font-size: 13px; outline: none; }
+    .search-input:focus { border-color: var(--accent); }
+    .btn-clear-search { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-sub); font-size: 14px; cursor: pointer; display: none; }
+    .btn-preset { background: var(--bg-btn); border: 1px solid var(--border-strong); color: #fecdd3; font-size: 12px; font-weight: 600; padding: 8px 10px; border-radius: 10px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .btn-preset:hover { border-color: var(--accent-hover); background: var(--bg-btn-hover); }
+
+    /* 구도 프리셋 드롭다운 */
+    .tpl-wrap { position: relative; flex-shrink: 0; }
+    .tpl-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 50; width: 270px; max-height: 70vh; overflow-y: auto; background: #160f21; border: 1px solid var(--border-strong); border-radius: 12px; padding: 6px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85); display: none; }
+    .tpl-menu.open { display: block; }
+    .tpl-menu-head { font-size: 10px; font-weight: 700; color: var(--text-sub); padding: 4px 8px 6px 8px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+    .tpl-item { width: 100%; text-align: left; background: transparent; border: none; border-radius: 8px; padding: 8px 9px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+    .tpl-item:hover { background: var(--accent-bg); }
+    .tpl-item-title { font-size: 12px; font-weight: 700; color: #fff; }
+    .tpl-item-desc { font-size: 10px; font-family: ui-monospace, monospace; color: #fda4af; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 16px 10px 16px; }
+    .main-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+    .main-tabs::-webkit-scrollbar { display: none; }
+    .main-tab-btn { background: var(--bg-btn); border: 1px solid var(--border); color: var(--text-sub); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+    .main-tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .sub-tabs { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; border-top: 1px solid rgba(54, 38, 77, 0.75); scrollbar-width: none; }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-sub); font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .sub-tab-btn.active { background: var(--accent-bg); border-color: var(--accent-border); color: #ffe4e6; }
+    .main-container { max-width: 1280px; margin: 0 auto; padding: 16px 16px 350px 16px; }
+
+    .smart-box { background: linear-gradient(135deg, rgba(190, 18, 60, 0.16), rgba(126, 34, 206, 0.14)); border: 1px solid rgba(251, 113, 133, 0.42); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+    .smart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .smart-title { font-size: 13px; font-weight: 700; color: #ffe4e6; }
+    .smart-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .smart-input { flex: 1; min-width: 220px; background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: 9px; padding: 8px 12px; font-size: 13px; outline: none; }
+    .smart-input:focus { border-color: var(--accent-hover); }
+    .btn-smart-run { background: linear-gradient(135deg, #e11d48, #9333ea); border: none; color: #fff; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+    .btn-smart-run:disabled { opacity: 0.6; cursor: wait; }
+
+    /* 한 줄 통합 바: [직접 영문 태그 입력창 + 추가] + [holding] + [M] + [F] */
+    .custom-bar { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .custom-form { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 170px; }
+    .custom-input { flex: 1; min-width: 0; background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: 9px; padding: 7px 10px; font-size: 12px; outline: none; }
+    .custom-input:focus { border-color: var(--accent); }
+    .btn-add-custom { background: var(--bg-btn-hover); border: 1px solid var(--border-strong); color: #fff; font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+
+    .mod-checks-wrap { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .hold-toggle-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--bg-input); border: 1px solid var(--border-strong); color: var(--text-sub); font-size: 12px; font-weight: 600; padding: 7px 9px; border-radius: 9px; cursor: pointer; transition: all 0.15s; white-space: nowrap; flex-shrink: 0; }
+    .hold-toggle-btn:hover { border-color: var(--accent-hover); color: #ffe4e6; }
+    .hold-toggle-btn.active { background: var(--accent-bg); border-color: var(--accent-border); color: #ffe4e6; box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.22); }
+    .hold-toggle-btn.male-active { background: rgba(59, 130, 246, 0.24); border-color: #60a5fa; color: #dbeafe; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22); }
+    .hold-check-box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--text-sub); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; line-height: 1; }
+    .hold-toggle-btn.active .hold-check-box { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hold-toggle-btn.male-active .hold-check-box { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+
+    .tag-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 16px; position: relative; }
+    .section-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .section-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .section-title { font-size: 14px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; }
+    .section-count { font-size: 12px; font-weight: 400; color: var(--text-sub); }
+
+    /* 커스텀 드롭다운 UI */
+    .sec-color-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .c-dd { position: relative; display: inline-block; }
+    .c-dd-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 7px; min-width: 96px; background: var(--bg-input); border: 1px solid var(--border-strong); color: var(--text-sub); font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 8px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+    .c-dd-btn:hover { border-color: var(--accent-hover); background: #140c1f; }
+    .c-dd-btn.has-val { border-color: var(--accent-border); background: var(--accent-bg); color: #f8fafc; }
+    .c-dd-btn.open { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.25); }
+    .c-dd-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .c-dd-dot { width: 10px; height: 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); flex-shrink: 0; }
+    .c-dd-arrow { font-size: 9px; color: var(--text-sub); transition: transform 0.15s; }
+    .c-dd-btn.open .c-dd-arrow { transform: rotate(180deg); color: #ffe4e6; }
+
+    .c-dd-menu { position: absolute; top: calc(100% + 5px); left: 0; z-index: 45; width: 146px; max-height: 215px; overflow-y: auto; background: #160f21; border: 1px solid var(--border-strong); border-radius: 10px; padding: 4px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8); display: none; }
+    .c-dd-menu.open { display: block; }
+    .c-dd-menu::-webkit-scrollbar { width: 5px; }
+    .c-dd-menu::-webkit-scrollbar-track { background: transparent; }
+    .c-dd-menu::-webkit-scrollbar-thumb { background: #4d366e; border-radius: 999px; }
+    .c-dd-item { width: 100%; display: flex; align-items: center; gap: 7px; background: transparent; border: none; color: var(--text-main); font-size: 11px; font-weight: 500; padding: 6px 8px; border-radius: 7px; text-align: left; cursor: pointer; }
+    .c-dd-item:hover { background: var(--bg-btn-hover); }
+    .c-dd-item.selected { background: var(--accent-bg); color: #ffe4e6; font-weight: 700; }
+
+    .sec-color-clear { background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.45); color: var(--rose); font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 7px; cursor: pointer; }
+
+    .tags-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 640px) { .tags-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 900px) { .tags-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .tag-btn { background: var(--bg-btn); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; }
+    .tag-btn:hover { background: var(--bg-btn-hover); border-color: var(--border-strong); }
+    .tag-btn.selected { background: var(--accent-bg); border-color: var(--accent-border); }
+    .tag-ko-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; width: 100%; }
+    .tag-ko { font-size: 12px; font-weight: 600; color: var(--text-main); word-break: keep-all; }
+    .tag-btn.selected .tag-ko { color: #ffe4e6; }
+    .tag-check { font-size: 11px; color: var(--accent-hover); font-weight: 700; flex-shrink: 0; }
+    .tag-en { font-size: 11px; font-family: ui-monospace, monospace; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
+    .tag-btn.selected .tag-en { color: #fecdd3; }
+
+    /* 하단 도크 & 1:1 분할 스크롤 리사이즈 */
+    .bottom-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; flex-direction: column; background: rgba(18, 12, 26, 0.98); backdrop-filter: blur(12px); border-top: 1px solid var(--border-strong); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.75); max-height: 67vh; }
+    .dock-handle-bar { width: 100%; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(35, 25, 51, 0.75); border: none; border-bottom: 1px solid rgba(54, 38, 77, 0.75); cursor: ns-resize; touch-action: none; user-select: none; }
+    .dock-handle-bar:hover, .dock-handle-bar.dragging { background: rgba(225, 29, 72, 0.28); }
+    .dock-handle-pill { width: 44px; height: 4px; border-radius: 999px; background: var(--border-strong); transition: background 0.15s, width 0.15s; }
+    .dock-handle-bar:hover .dock-handle-pill, .dock-handle-bar.dragging .dock-handle-pill { background: var(--accent-hover); width: 56px; }
+
+    .dock-inner { width: 100%; max-width: 1280px; margin: 0 auto; padding: 10px 16px 12px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+    .dock-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+    .dock-title-wrap { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+    .count-badge { background: var(--accent-bg); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.45); font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+    .dock-controls { display: flex; align-items: center; gap: 8px; }
+    .sep-box { display: flex; align-items: center; gap: 4px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 11px; color: var(--text-sub); }
+    .sep-select { background: transparent; border: none; color: var(--text-main); font-size: 11px; font-weight: 600; outline: none; }
+    .btn-reset-all { background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.4); color: var(--rose); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+
+    .dock-body-split { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+
+    .selected-chips-wrap { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 6px; min-height: 38px; max-height: 82px; overflow-y: auto; padding-right: 4px; }
+    .bottom-dock.is-resized .selected-chips-wrap { flex: 1 1 0; max-height: none; min-height: 0; }
+    .selected-chips-wrap::-webkit-scrollbar { width: 5px; }
+    .selected-chips-wrap::-webkit-scrollbar-thumb { background: #4d366e; border-radius: 999px; }
+
+    .empty-chips-msg { font-size: 12px; color: var(--text-dim); align-self: center; }
+    .chip { display: inline-flex; align-items: center; gap: 4px; background: var(--bg-btn); border: 1px solid var(--border-strong); border-radius: 8px; padding: 4px 6px; font-size: 12px; }
+    .chip.weighted { border-color: var(--accent-border); background: rgba(225, 29, 72, 0.25); }
+    .chip-text { font-family: ui-monospace, monospace; font-weight: 600; padding: 0 4px; }
+    .chip-mini-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-sub); border-radius: 5px; padding: 1px 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .chip-mini-btn:disabled { opacity: 0.3; }
+    .chip-del-btn { background: none; border: none; border-left: 1px solid var(--border); color: var(--rose); padding: 0 4px 0 6px; margin-left: 2px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .output-row { display: flex; gap: 8px; align-items: stretch; min-height: 52px; }
+    .bottom-dock.is-resized .output-row { flex: 1 1 0; min-height: 0; }
+    .output-textarea { flex: 1; height: 100%; background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 12px; font-family: ui-monospace, monospace; font-size: 12px; color: var(--green); resize: none; outline: none; overflow-y: auto; }
+    .output-textarea::-webkit-scrollbar { width: 5px; }
+    .output-textarea::-webkit-scrollbar-thumb { background: #4d366e; border-radius: 999px; }
+    .btn-copy { background: linear-gradient(135deg, #e11d48, #7e22ce); border: none; border-radius: 10px; color: #fff; font-size: 13px; font-weight: 700; padding: 0 18px; cursor: pointer; white-space: nowrap; }
+
+    .toast-box { position: fixed; top: 16px; right: 16px; left: 16px; max-width: 540px; margin: 0 auto; z-index: 50; background: #160f21; border: 1px solid var(--accent-hover); color: #fff; font-size: 12px; font-weight: 600; padding: 11px 14px; border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75); opacity: 0; pointer-events: none; transition: opacity 0.2s; line-height: 1.45; }
+    .toast-box.show { opacity: 1; }
+    .empty-search { text-align: center; padding: 48px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="top-sticky-wrap">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-logo">19+</div>
+        <div>
+          <div class="brand-title">Tag <span class="accent">Private</span> <span class="brand-badge" id="totalTagCountBadge">NSFW</span></div>
+          <div class="brand-sub">DD-00312-R / 2026-12-27</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" class="search-input" placeholder="한글 뜻 또는 영문 태그 검색...">
+          <button type="button" id="clearSearchBtn" class="btn-clear-search" onclick="clearSearch()">✕</button>
+        </div>
+        <div class="tpl-wrap" onclick="event.stopPropagation();">
+          <button type="button" class="btn-preset" onclick="toggleTemplateMenu()">📋 구도 프리셋</button>
+          <div id="templateMenu" class="tpl-menu"></div>
+        </div>
+        <button type="button" class="btn-preset" onclick="applyPreset()">⚡ 고품질</button>
+      </div>
+    </div>
+    <div class="nav-inner">
+      <div id="categoryTabs" class="main-tabs"></div>
+      <div id="subCategoryBar" class="sub-tabs"></div>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <div class="smart-box">
+      <div class="smart-header">
+        <div class="smart-title">✨ 한국어 장면 문장 → 자동 태그 변환</div>
+      </div>
+      <form class="smart-form" onsubmit="handleSmartSceneSubmit(event)">
+        <input type="text" id="smartSceneInput" class="smart-input" placeholder="장면 묘사를 입력하세요 (없는 단어는 자동으로 영문 번역됩니다)">
+        <button type="submit" id="smartRunBtn" class="btn-smart-run">✨ 맞춤 태그 추출</button>
+      </form>
+    </div>
+
+    <div class="custom-bar">
+      <form class="custom-form" onsubmit="handleCustomTagSubmit(event)">
+        <input type="text" id="customTagInput" class="custom-input" placeholder="+ 직접 영문 태그 추가 (쉼표 구분)">
+        <button type="submit" class="btn-add-custom">추가</button>
+      </form>
+      <div class="mod-checks-wrap">
+        <button type="button" id="globalHoldBtn" class="hold-toggle-btn" onclick="toggleHoldingMode()" title="켠 뒤 태그를 누르면 holding + 태그로 결합됩니다">
+          <span class="hold-check-box" id="globalHoldBox"></span>
+          <span>holding</span>
+        </button>
+        <button type="button" id="globalMaleBtn" class="hold-toggle-btn" onclick="toggleGenderMod('male')" title="켠 뒤 표정/동작 태그를 누르면 male + 태그로 결합됩니다">
+          <span class="hold-check-box" id="globalMaleBox"></span>
+          <span>M</span>
+        </button>
+        <button type="button" id="globalFemaleBtn" class="hold-toggle-btn" onclick="toggleGenderMod('female')" title="켠 뒤 표정/동작 태그를 누르면 female + 태그로 결합됩니다">
+          <span class="hold-check-box" id="globalFemaleBox"></span>
+          <span>F</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="tagsContainer"></div>
+    <div id="emptySearchState" class="empty-search">
+      <p style="font-size:14px; font-weight:600; margin-bottom:6px;">일치하는 태그가 없습니다.</p>
+      <button type="button" class="btn-preset" onclick="clearSearch()">검색 초기화</button>
+    </div>
+  </main>
+
+  <section id="bottomDock" class="bottom-dock">
+    <div id="dockHandleBar" class="dock-handle-bar" aria-label="하단 창 높이 조절">
+      <span class="dock-handle-pill"></span>
+    </div>
+    <div class="dock-inner">
+      <div class="dock-top">
+        <div class="dock-title-wrap">
+          <span>선택된 태그</span>
+          <span id="selectedCountBadge" class="count-badge">0개</span>
+        </div>
+        <div class="dock-controls">
+          <div class="sep-box">
+            <span>구분자:</span>
+            <select id="separatorSelect" class="sep-select" onchange="updatePromptOutput()">
+              <option value=", ">쉼표+공백 (, )</option>
+              <option value=",">쉼표 (,)</option>
+              <option value=" ">공백 ( )</option>
+              <option value="NEWLINE">줄바꿈</option>
+            </select>
+          </div>
+          <button type="button" class="btn-reset-all" onclick="clearAllTags()">초기화</button>
+        </div>
+      </div>
+      <div class="dock-body-split">
+        <div id="selectedTagsList" class="selected-chips-wrap">
+          <span class="empty-chips-msg">위 목록에서 태그를 클릭하거나 구도 프리셋을 선택하세요.</span>
+        </div>
+        <div class="output-row">
+          <textarea id="finalPromptTextarea" class="output-textarea" rows="2" readonly placeholder="조합된 영문 프롬프트..."></textarea>
+          <button type="button" class="btn-copy" onclick="copyPromptToClipboard()">📋 복사</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toastBox" class="toast-box"></div>
+
+  <script>
+    const SCENE_TEMPLATES = [
+      {
+        title: '여캐 1인칭 · 시점/손 (여캐 미등장)',
+        tags: [
+          ['1boy', '남성 1명'], ['solo', '단독 피사체'],
+          ['female pov', '여성 화자 시점'], ['pov', '1인칭 시점'],
+          ['female pov hands', '여캐 1인칭 손'], ['male focus', '남성 초점'],
+          ['male looking at viewer', '남캐가 시점 주시']
+        ]
+      },
+      {
+        title: '여캐 1인칭 · 어깨너머 (여캐 뒤통수만)',
+        tags: [
+          ['1boy', '남성 1명'], ['1girl', '여성 1명'], ['hetero', '남녀 커플'],
+          ['female pov', '여성 화자 시점'], ['over-the-shoulder shot', '어깨너머 샷'],
+          ['female from behind', '여캐 뒷모습'], ['faceless female', '여캐 얼굴 미표시'],
+          ['female back of head', '여캐 뒤통수만'], ['male focus', '남성 초점']
+        ]
+      },
+      {
+        title: '여캐 1인칭 · 올려다보는 구도',
+        tags: [
+          ['1boy', '남성 1명'], ['solo', '단독 피사체'],
+          ['female pov', '여성 화자 시점'], ['pov', '1인칭 시점'],
+          ['from below', '아래에서 올려다봄'], ['male looking down', '남캐가 내려다봄'],
+          ['male looking at viewer', '남캐가 시점 주시'], ['male focus', '남성 초점']
+        ]
+      },
+      {
+        title: '남녀 2인 · 밀착 투샷 (HL 기본)',
+        tags: [
+          ['1boy', '남성 1명'], ['1girl', '여성 1명'], ['hetero', '남녀 커플'],
+          ['couple', '커플'], ['face-to-face', '마주 보기'], ['height difference', '키 차이'],
+          ['tall male', '장신 남성'], ['petite female', '아담한 여성'],
+          ['pressed together', '서로 밀착됨']
+        ]
+      },
+      {
+        title: '남녀 2인 · 밀착 투샷 (여캐 얼굴 생략)',
+        tags: [
+          ['1boy', '남성 1명'], ['1girl', '여성 1명'], ['hetero', '남녀 커플'],
+          ['couple', '커플'], ['height difference', '키 차이'],
+          ['tall male', '장신 남성'], ['petite female', '아담한 여성'],
+          ['pressed together', '서로 밀착됨'], ['faceless female', '여캐 얼굴 미표시'],
+          ['male focus', '남성 초점']
+        ]
+      },
+      {
+        title: '남녀 2인 · 백허그/뒤에서 제압',
+        tags: [
+          ['1boy', '남성 1명'], ['1girl', '여성 1명'], ['hetero', '남녀 커플'],
+          ['male hug from behind', '남캐가 뒤에서 포옹'], ['female from behind', '여캐 뒷모습'],
+          ['tall male', '장신 남성'], ['petite female', '아담한 여성'],
+          ['pressed together', '서로 밀착됨']
+        ]
+      },
+      {
+        title: '침대 위 · 2인 밀착 구도',
+        tags: [
+          ['1boy', '남성 1명'], ['1girl', '여성 1명'], ['hetero', '남녀 커플'],
+          ['bedroom', '침실'], ['on bed', '침대 위'], ['messy sheets', '구겨진 시트'],
+          ['male lying', '남캐 누움'], ['female lying', '여캐 누움'],
+          ['on side', '옆으로 누움'], ['pressed together', '서로 밀착됨']
+        ]
+      }
+    ];
+
+    const RAW_DATA = [
+      ['subject', '인원 · 체격 · 체격차', [
+        ['count', '인원 · 성별 구도', '남녀 커플 (HL)|hetero,여성 1명|1girl,남성 1명|1boy,커플|couple,여캐 얼굴 미표시|faceless female,얼굴 가림|obscured face,남캐 얼굴 미표시|faceless male,여성 2명|2girls,남성 2명|2boys,쓰리섬(남1여2)|threesome,쓰리섬(남2여1)|mmf threesome'],
+        ['build', '체형 · 근육 · 체격차', '키 차이|height difference,체격 차이|size difference,장신 남성|tall male,아담한 여성|petite female,근육질 남성|muscular male,거구/우람함|bara,넓은 어깨|broad shoulders,복근|abs,대흉근|pectorals,슬렌더|slender,탄탄한 체형|toned,풍만함|curvy,글래머/큰 가슴|large breasts,거유|huge breasts,빈유|small breasts,넓은 골반|wide hips,탄탄한 허벅지|thick thighs'],
+        ['kemono', '인외 · 귀 · 뿔 · 꼬리', '엘프 귀|pointy ears,고양이 귀|cat ears,고양이 꼬리|cat tail,늑대 귀|wolf ears,늑대 꼬리|wolf tail,여우 귀|fox ears,여우 꼬리|fox tail,악마 뿔|demon horns,용 뿔|dragon horns,악마 꼬리|demon tail,악마 날개|demon wings,천사 날개|angel wings,헤일로|halo']
+      ]],
+      ['face', '표정 · 아헤가오 · 열기', [
+        ['aroused', '흥분 · 열기 · 아헤가오', '토로가오(녹아내린 표정)|torogao,아헤가오|ahegao,쾌락에 젖은 표정|naughty face,황홀한 표정|ecstasy,게슴츠레한 눈|bedroom eyes,반쯤 감긴 눈|half-closed eyes,초점 풀린 눈|rolling eyes,하트 동공|heart-shaped pupils,동공 확대|dilated pupils,진한 홍조|heavy blush,얼굴 붉힘|flushed,열기/김 서림|steam'],
+        ['mouth_nsfw', '입 · 혀 · 호흡 · 눈물', '약간 벌린 입|parted lips,벌린 입|open mouth,혀 내밂|tongue out,입술 핥음|licking lips,입술 깨묾|biting lip,침/타액|saliva,흘러내리는 침|saliva trail,침 흘림|drooling,거친 입김|heavy breathing,한숨/헐떡임|panting,눈물|tears,눈물 글썽임|teary eyes,미간 찌푸림|furrowed brow,이를 악다묾|clenched teeth,신음/말풍선|moaning']
+      ]],
+      ['exposure', '노출 · 탈의 · 신체흔적', [
+        ['undress', '탈의 · 옷 헤침', '반탈의|partially undressed,옷 흘러내림|clothes pull,셔츠 풀어헤침|open shirt,셔츠 젖힘|shirt lift,치마 들춤|skirt lift,브래지어 노출|bra visible,팬티 노출|panties visible,팬티 내림|panties aside,팬티 벗음|panties removed,토플리스(상의탈의)|topless,바텀리스(하의탈의)|bottomless,전신 노출|nude,찢어진 옷|torn clothes,젖은 옷|wet clothes,속 비침|see-through'],
+        ['body_detail', '신체 디테일 · 흔적', '쇄골|collarbone,가슴골|cleavage,옆가슴|sideboob,밑가슴|underboob,유두 노출|nipples,함몰 유두|inverted nipples,배꼽|navel,치골/서혜부|groin,음모|pubic hair,키스마크/울혈|hickey,물린 자국|bite mark,멍/자국|bruise,땀 젖은 피부|sweaty skin,윤기 피부|glossy skin,붉어진 피부|reddened skin,선탠 자국|tanlines,흉터|scar,문신/음문|tattoo']
+      ]],
+      ['lingerie', '란제리 · 페티시 · 구속', [
+        ['underwear', '속옷 · 란제리', '속옷 차림|underwear,브래지어|bra,레이스 브라|lace bra,스트랩 브라|strappy bra,오픈 브라|open bra,팬티|panties,레이스 팬티|lace panties,티팬티|thong,하이레그 팬티|highleg panties,노팬티|no panties,노브라|no bra,슬립/네글리제|negligee,베이비돌|babydoll'],
+        ['fetish', '페티시 · 코스튬 · 스타킹', '가터벨트|garter belt,가터 스트랩|garter straps,사이하이 삭스|thighhighs,망사 스타킹|fishnet pantyhose,검은 스타킹|black pantyhose,찢어진 스타킹|torn pantyhose,바디수트|bodysuit,라텍스 수트|latex,가죽 코르셋|leather corset,코르셋|corset,본디지 하네스|harness,가슴 하네스|chest harness,허벅지 하네스|thigh harness,바니걸|playboy bunny,메이드복|maid,수녀복|habit,기모노 풀어헤침|untied kimono,남자 셔츠만 입음|boyfriend shirt'],
+        ['bondage', '구속 · 결박 · 도구', '구속/결박|bound,손목 결박|bound wrists,등 뒤 결박|arms behind back,밧줄 결박|rope,귀갑묶기|karada,수갑|handcuffs,목줄/초커|collar,목줄 당기기|leash,눈가리개|blindfold,재갈|gag,채찍|whip,바이브|vibrator']
+      ]],
+      ['acts', '체위 · 애무 · 상호작용', [
+        ['positions', '체위 · 삽입 구도', '성교|sex,정상위|missionary,기승위|cowgirl position,역기승위|reverse cowgirl,후배위|doggy style,뒤에서 삽입|from behind,측위(옆으로 누움)|spooning,대면좌위|sitting,입위(서서 함)|standing sex,벽에 밀어붙임|against wall,프레스 체위|mating press,책상/테이블 위|on desk,침대 위|on bed'],
+        ['foreplay', '키스 · 애무 · 구강', '키스|kiss,딥키스|french kiss,목덜미 키스|neck kiss,귀 깨물기|ear biting,가슴 애무|breast grab,가슴 주무름|groping,유두 애무|nipple tweak,손가락 애무|fingering,페라치오|fellatio,이라마치오|irrumatio,파이즈리|paizuri,커닐링구스|cunnilingus,풋잡|footjob,자위|masturbation'],
+        ['dominance', '제압 · 밀착 · 손동작', '백허그|hug from behind,포옹|hugging,서로 밀착됨|pressed together,좁은 공간 밀착|tight space,턱 잡기|chin grab,목 조르기/손 얹기|hand on neck,머리채 잡기|hair grab,멱살/옷깃 잡기|grabbing clothes,손목 제압|grabbing wrist,손가락 깍지|interlocked fingers,침대 시트 움켜쥠|grabbing sheets,카베동|kabedon,내려다봄|looming']
+      ]],
+      ['pov_cam', '시점 · 여캐얼굴가림 · 구도', [
+        ['female_pov', '여캐 1인칭 · 얼굴 가림', '여성 화자 시점|female pov,1인칭 시점|pov,1인칭 손 보임|pov hands,여캐 얼굴 미표시|faceless female,얼굴 가림|obscured face,여캐 뒤통수만|female back of head,어깨너머 샷|over-the-shoulder shot,남성 초점|male focus,시청자 바라봄|looking at viewer,위 올려다봄|looking up,아래 내려다봄|looking down'],
+        ['cam_nsfw', '카메라 앵글 · 특수 연출', '익스트림 클로즈업|extreme close-up,클로즈업|close-up,바스트 샷|upper body,미디엄 샷|medium shot,전신|full body,하이 앵글|from above,로우 앵글|from below,옆모습|from side,뒤돌아봄|looking back,단면도/투시|x-ray,내부 단면|cross-section,사후/여운|after sex,모자이크 검열|mosaic censoring,빛 가림 검열|light censor,검열 없음|uncensored']
+      ]],
+      ['bg_fx', '장소 · 조명 · 체액 · 화풍', [
+        ['places', '장소 · 침구 · 소품', '침실|bedroom,침대|bed,구겨진 시트|messy sheets,베개|pillow,욕실/샤워실|bathroom,욕조|bathtub,온천|onsen,호텔 방|hotel room,탈의실|locker room,사무실|office,교실|classroom,골목길|alley,차 안|car interior,어두운 방|dark room,거울 앞|mirror'],
+        ['fluids', '체액 · 땀 · 이펙트', '체액/정액|cum,몸 위 체액|cum on body,가슴 위 체액|cum on breasts,얼굴 위 체액|cum on face,안쪽 체액|creampie,흘러내리는 액체|dripping,땀방울|sweatdrop,튀는 땀|flying sweatdrops,열기/김|steam,속도선/움직임|motion lines,신음 효과음|sound effects'],
+        ['light_style', '조명 · 분위기 · 화풍', '어두운 조명|dim lighting,촛불 조명|candlelight,달빛|moonlight,네온 조명|neon lights,역광|backlighting,실루엣|silhouette,극적인 그림자|dramatic shadows,명암 대비|chiaroscuro,영화 같은 조명|cinematic lighting,걸작|masterpiece,최고 품질|best quality,초고해상도|absurdres,정교한 디테일|intricate details,임파스토|impasto,회화풍|painterly,애니 채색|anime coloring,얕은 심도|depth of field']
+      ]]
+    ];
+
+    const COLOR_PALETTE = [
+      { id: 'black', ko: '검은색', hex: '#1e293b', hair: 'black hair', eye: 'black eyes', adj: 'black' },
+      { id: 'white', ko: '흰색', hex: '#f8fafc', hair: 'white hair', eye: 'white eyes', adj: 'white' },
+      { id: 'grey', ko: '회색', hex: '#64748b', hair: 'grey hair', eye: 'grey eyes', adj: 'grey' },
+      { id: 'silver', ko: '은색', hex: '#cbd5e1', hair: 'silver hair', eye: 'silver eyes', adj: 'silver' },
+      { id: 'gold', ko: '금색/노랑', hex: '#fbbf24', hair: 'blonde hair', eye: 'yellow eyes', adj: 'blonde' },
+      { id: 'red', ko: '붉은색', hex: '#ef4444', hair: 'red hair', eye: 'red eyes', adj: 'red' },
+      { id: 'crimson', ko: '진홍/크림슨', hex: '#991b1b', hair: 'dark red hair', eye: 'red eyes', adj: 'dark red' },
+      { id: 'blue', ko: '파란색', hex: '#3b82f6', hair: 'blue hair', eye: 'blue eyes', adj: 'blue' },
+      { id: 'navy', ko: '남색', hex: '#1e3a8a', hair: 'dark blue hair', eye: 'blue eyes', adj: 'dark blue' },
+      { id: 'light blue', ko: '하늘색', hex: '#7dd3fc', hair: 'light blue hair', eye: 'aqua eyes', adj: 'light blue' },
+      { id: 'green', ko: '초록색', hex: '#22c55e', hair: 'green hair', eye: 'green eyes', adj: 'green' },
+      { id: 'emerald', ko: '에메랄드', hex: '#059669', hair: 'green hair', eye: 'green eyes', adj: 'emerald' },
+      { id: 'purple', ko: '보라색', hex: '#9333ea', hair: 'purple hair', eye: 'purple eyes', adj: 'purple' },
+      { id: 'pink', ko: '분홍색', hex: '#f472b6', hair: 'pink hair', eye: 'pink eyes', adj: 'pink' },
+      { id: 'brown', ko: '갈색', hex: '#78350f', hair: 'brown hair', eye: 'brown eyes', adj: 'brown' },
+      { id: 'beige', ko: '베이지', hex: '#d6c7b2', hair: 'light brown hair', eye: 'amber eyes', adj: 'light brown' }
+    ];
+
+    const SMART_RULES = [
+      { keys: ['여캐 1인칭', '여성 1인칭', '얼굴 안보이', '얼굴 안 보이', '얼굴 가림'], tags: ['female pov', 'pov', 'faceless female', 'obscured face'] },
+      { keys: ['남녀', '커플', '둘이', '두 사람'], tags: ['1boy', '1girl', 'hetero'] },
+      { keys: ['체격차', '키 차이', '덩치 차이'], tags: ['height difference', 'size difference'] },
+      { keys: ['아헤가오', '눈 풀림', '초점 풀'], tags: ['ahegao', 'rolling eyes', 'half-closed eyes'] },
+      { keys: ['토로가오', '녹아내리', '황홀'], tags: ['torogao', 'ecstasy', 'bedroom eyes'] },
+      { keys: ['하트 눈', '하트 동공'], tags: ['heart-shaped pupils'] },
+      { keys: ['침 흘', '타액', '침이'], tags: ['saliva', 'saliva trail', 'drooling'] },
+      { keys: ['헐떡', '거친 숨', '거친 호흡'], tags: ['heavy breathing', 'panting'] },
+      { keys: ['홍조', '얼굴 붉', '달아오'], tags: ['heavy blush', 'flushed'] },
+      { keys: ['땀', '땀에 젖'], tags: ['sweat', 'sweaty skin'] },
+      { keys: ['키스마크', '물린 자국'], tags: ['hickey', 'bite mark'] },
+      { keys: ['반탈의', '옷 풀어', '흐트러'], tags: ['partially undressed', 'open shirt', 'clothes pull'] },
+      { keys: ['알몸', '전라', '벗은'], tags: ['nude'] },
+      { keys: ['상반신 탈의', '토플리스'], tags: ['topless'] },
+      { keys: ['란제리', '속옷'], tags: ['underwear', 'lace bra', 'lace panties'] },
+      { keys: ['가터벨트', '스타킹'], tags: ['garter belt', 'thighhighs'] },
+      { keys: ['결박', '묶여', '수갑'], tags: ['bound', 'bound wrists'] },
+      { keys: ['정상위'], tags: ['sex', 'missionary'] },
+      { keys: ['기승위', '위에 올라'], tags: ['sex', 'cowgirl position'] },
+      { keys: ['후배위', '뒤치기', '뒤에서'], tags: ['sex', 'doggy style', 'from behind'] },
+      { keys: ['키스', '입맞춤'], tags: ['kiss', 'french kiss'] },
+      { keys: ['목 키스', '목덜미'], tags: ['neck kiss'] },
+      { keys: ['가슴 애무', '주무르'], tags: ['breast grab', 'groping'] },
+      { keys: ['백허그', '뒤에서 안'], tags: ['hug from behind', 'pressed together'] },
+      { keys: ['침대', '시트'], tags: ['bedroom', 'on bed', 'messy sheets'] },
+      { keys: ['욕실', '샤워'], tags: ['bathroom', 'steam'] },
+      { keys: ['사후', '끝난 뒤'], tags: ['after sex', 'messy sheets', 'sweat'] }
+    ];
+
+    const FALLBACK_DICT = {
+      '남자': '1boy', '여자': '1girl', '남녀': 'hetero', '키스': 'kiss', '침대': 'bed',
+      '땀': 'sweat', '눈물': 'tears', '홍조': 'blush', '속옷': 'underwear', '스타킹': 'thighhighs',
+      '수갑': 'handcuffs', '밧줄': 'rope', '목줄': 'collar', '안경': 'glasses',
+      '검은': 'black', '하얀': 'white', '빨간': 'red', '분홍': 'pink', '보라': 'purple',
+      '밤': 'night', '어두운': 'dim lighting', '촛불': 'candlelight', '거울': 'mirror'
+    };
+
+    const TAG_DATABASE = RAW_DATA.map(([id, name, subs]) => ({
+      id,
+      name,
+      subcategories: subs.map(([sid, sname, str]) => ({
+        id: sid,
+        name: sname,
+        tags: str.split(',').map(pair => {
+          const idx = pair.indexOf('|');
+          return { ko: pair.slice(0, idx), en: pair.slice(idx + 1) };
+        })
+      }))
+    }));
+
+    let state = {
+      activeCategory: TAG_DATABASE[0].id,
+      activeSubCategory: 'all',
+      searchQuery: '',
+      selectedTags: [],
+      sectionColors: {},
+      holdingMode: false,
+      genderMod: '', // '', 'male', 'female'
+      openDropdownId: '',
+      templateMenuOpen: false
+    };
+    let toastTimer = null;
+
+    function initDockResizer() {
+      const dock = document.getElementById('bottomDock');
+      const handle = document.getElementById('dockHandleBar');
+
+      let dragging = false;
+      let moved = false;
+      let startY = 0;
+      let startHeight = 0;
+      let defaultHeight = 0;
+
+      const setExpandedHeight = (targetHeight) => {
+        const minH = defaultHeight || 180;
+        const maxH = Math.floor(window.innerHeight * 0.67);
+        const clamped = Math.max(minH, Math.min(maxH, targetHeight));
+        if (clamped <= minH + 6) {
+          dock.style.height = '';
+          dock.classList.remove('is-resized');
+        } else {
+          dock.style.height = `${clamped}px`;
+          dock.classList.add('is-resized');
+        }
+      };
+
+      const onMove = (clientY) => {
+        if (!dragging) return;
+        const delta = startY - clientY;
+        if (Math.abs(delta) > 4) moved = true;
+        setExpandedHeight(startHeight + delta);
+      };
+
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        handle.classList.remove('dragging');
+        if (!moved) {
+          const maxH = Math.floor(window.innerHeight * 0.67);
+          const curH = dock.getBoundingClientRect().height;
+          if (curH < maxH * 0.7) {
+            setExpandedHeight(maxH);
+          } else {
+            dock.style.height = '';
+            dock.classList.remove('is-resized');
+          }
+        }
+      };
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (!dock.classList.contains('is-resized')) {
+          defaultHeight = dock.getBoundingClientRect().height;
+        }
+        dragging = true;
+        moved = false;
+        startY = e.clientY;
+        startHeight = dock.getBoundingClientRect().height;
+        handle.classList.add('dragging');
+        if (handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+      });
+
+      handle.addEventListener('pointermove', (e) => onMove(e.clientY));
+      handle.addEventListener('pointerup', onEnd);
+      handle.addEventListener('pointercancel', onEnd);
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, duration = 2600) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), duration);
+    }
+
+    function addUniqueTag(en, ko, baseEn = '') {
+      if (!state.selectedTags.some(t => t.en.toLowerCase() === en.toLowerCase())) {
+        state.selectedTags.push({ en, ko, baseEn: baseEn || en, weight: 1.0 });
+        return true;
+      }
+      return false;
+    }
+
+    function renderTemplateMenu() {
+      const menu = document.getElementById('templateMenu');
+      if (!menu) return;
+      menu.classList.toggle('open', state.templateMenuOpen);
+      menu.innerHTML = `<div class="tpl-menu-head">원클릭 구도 / 여캐 얼굴 가림 세트</div>` + SCENE_TEMPLATES.map((tpl, idx) => `
+        <button type="button" class="tpl-item" onclick="applySceneTemplate(${idx}); event.stopPropagation();">
+          <span class="tpl-item-title">${escapeHTML(tpl.title)}</span>
+          <span class="tpl-item-desc">${escapeHTML(tpl.tags.map(t => t[0]).join(', '))}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleTemplateMenu() {
+      state.templateMenuOpen = !state.templateMenuOpen;
+      state.openDropdownId = '';
+      renderTemplateMenu();
+    }
+
+    function applySceneTemplate(idx) {
+      const tpl = SCENE_TEMPLATES[idx];
+      if (!tpl) return;
+      let added = 0;
+      tpl.tags.forEach(([en, ko]) => {
+        if (addUniqueTag(en, ko)) added++;
+      });
+      state.templateMenuOpen = false;
+      renderTemplateMenu();
+      renderTagSections();
+      updateSelectedUI();
+      showToast(`📋 [${tpl.title}] ${added}개 태그 적용됨`);
+    }
+
+    function syncModChecksUI() {
+      const hBtn = document.getElementById('globalHoldBtn');
+      const hBox = document.getElementById('globalHoldBox');
+      if (hBtn && hBox) {
+        hBtn.classList.toggle('active', state.holdingMode);
+        hBox.textContent = state.holdingMode ? '✓' : '';
+      }
+      const mBtn = document.getElementById('globalMaleBtn');
+      const mBox = document.getElementById('globalMaleBox');
+      if (mBtn && mBox) {
+        const isM = state.genderMod === 'male';
+        mBtn.classList.toggle('male-active', isM);
+        mBox.textContent = isM ? '✓' : '';
+      }
+      const fBtn = document.getElementById('globalFemaleBtn');
+      const fBox = document.getElementById('globalFemaleBox');
+      if (fBtn && fBox) {
+        const isF = state.genderMod === 'female';
+        fBtn.classList.toggle('active', isF);
+        fBox.textContent = isF ? '✓' : '';
+      }
+    }
+
+    function toggleHoldingMode() {
+      state.holdingMode = !state.holdingMode;
+      syncModChecksUI();
+    }
+
+    function toggleGenderMod(gender) {
+      state.genderMod = state.genderMod === gender ? '' : gender;
+      syncModChecksUI();
+    }
+
+    function buildCustomDropdownHtml(ddId, selectedId, onSelectFnCall) {
+      const isOpen = state.openDropdownId === ddId;
+      const selObj = COLOR_PALETTE.find(c => c.id === selectedId);
+      const labelHtml = selObj
+        ? `<span class="c-dd-dot" style="background:${selObj.hex};"></span><span>${selObj.ko}</span>`
+        : `<span>---</span>`;
+
+      let itemsHtml = `<button type="button" class="c-dd-item ${!selectedId ? 'selected' : ''}" onclick="${onSelectFnCall}(''); event.stopPropagation();">
+        <span class="c-dd-dot" style="background:transparent; border-style:dashed;"></span>
+        <span>---</span>
+      </button>`;
+
+      COLOR_PALETTE.forEach(c => {
+        const isSel = selectedId === c.id;
+        itemsHtml += `<button type="button" class="c-dd-item ${isSel ? 'selected' : ''}" onclick="${onSelectFnCall}('${c.id}'); event.stopPropagation();">
+          <span class="c-dd-dot" style="background:${c.hex};"></span>
+          <span>${c.ko}</span>
+        </button>`;
+      });
+
+      return `<div class="c-dd" onclick="event.stopPropagation();">
+        <button type="button" class="c-dd-btn ${selObj ? 'has-val' : ''} ${isOpen ? 'open' : ''}" onclick="toggleCustomDropdown('${ddId}'); event.stopPropagation();">
+          <span class="c-dd-label">${labelHtml}</span>
+          <span class="c-dd-arrow">▼</span>
+        </button>
+        <div class="c-dd-menu ${isOpen ? 'open' : ''}">${itemsHtml}</div>
+      </div>`;
+    }
+
+    function toggleCustomDropdown(ddId) {
+      state.openDropdownId = state.openDropdownId === ddId ? '' : ddId;
+      state.templateMenuOpen = false;
+      renderTemplateMenu();
+      renderTagSections();
+    }
+
+    document.addEventListener('click', () => {
+      let needRender = false;
+      if (state.openDropdownId) {
+        state.openDropdownId = '';
+        needRender = true;
+      }
+      if (state.templateMenuOpen) {
+        state.templateMenuOpen = false;
+        renderTemplateMenu();
+      }
+      if (needRender) renderTagSections();
+    });
+
+    function renderSectionColorControl(catId, subId) {
+      if (catId === 'lingerie' || subId === 'kemono' || subId === 'fluids') {
+        const cur = state.sectionColors[subId] || '';
+        return `<div class="sec-color-wrap">
+          ${buildCustomDropdownHtml(`sec_${subId}`, cur, `selectSecColor_${subId}`)}
+          ${cur ? `<button type="button" class="sec-color-clear" onclick="onSectionColorSelect('${subId}', '')">해제</button>` : ''}
+        </div>`;
+      }
+      return '';
+    }
+
+    TAG_DATABASE.forEach(cat => {
+      cat.subcategories.forEach(sub => {
+        if (cat.id === 'lingerie' || sub.id === 'kemono' || sub.id === 'fluids') {
+          window[`selectSecColor_${sub.id}`] = (colorId) => onSectionColorSelect(sub.id, colorId);
+        }
+      });
+    });
+
+    function onSectionColorSelect(subId, colorId) {
+      state.sectionColors[subId] = colorId;
+      state.openDropdownId = '';
+      renderTagSections();
+    }
+
+    function offlineTranslate(koText) {
+      let text = koText.replace(/[.!?~"'()]/g, ' ').trim();
+      const found = [];
+      const keys = Object.keys(FALLBACK_DICT).sort((a, b) => b.length - a.length);
+      keys.forEach(k => {
+        if (text.includes(k)) {
+          found.push(FALLBACK_DICT[k]);
+          text = text.split(k).join(' ');
+        }
+      });
+      return [...new Set(found)].join(' ').trim();
+    }
+
+    async function translateKoreanToEnglish(koText) {
+      const cleanResult = (raw) => String(raw || '')
+        .toLowerCase()
+        .replace(/[.!?"']/g, '')
+        .replace(/^(they|he|she|it|two people|both|the two)\s+(are|is|were|was)\s+/g, '')
+        .replace(/^(wearing|having|feeling|looking|being)\s+(a|an|the)?\s*/g, '')
+        .replace(/^(a|an|the)\s+/g, '')
+        .trim();
+
+      try {
+        const res1 = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=en&dt=t&q=${encodeURIComponent(koText)}`);
+        if (res1.ok) {
+          const data1 = await res1.json();
+          const out1 = cleanResult((data1[0] || []).map(p => p[0]).join(''));
+          if (out1 && /[a-z]/.test(out1)) return out1;
+        }
+      } catch (e) {}
+
+      try {
+        const res2 = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(koText)}&langpair=ko|en`);
+        if (res2.ok) {
+          const data2 = await res2.json();
+          const out2 = cleanResult(data2?.responseData?.translatedText);
+          if (out2 && /[a-z]/.test(out2) && !out2.includes('mymemory')) return out2;
+        }
+      } catch (e) {}
+
+      return offlineTranslate(koText);
+    }
+
+    async function handleSmartSceneSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('smartSceneInput');
+      const runBtn = document.getElementById('smartRunBtn');
+      const sentence = input.value.trim();
+      if (!sentence) return showToast('장면 설명을 먼저 입력해주세요!');
+
+      runBtn.disabled = true;
+      runBtn.textContent = '변환 중...';
+
+      const extracted = new Map();
+      const translatedList = [];
+
+      const phrases = sentence
+        .split(/[,，\n.]+|(?<=있고)|(?<=하며)|(?<=면서)|(?<=있다)/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 2);
+
+      for (const phrase of phrases) {
+        let matchedDanbooru = false;
+        SMART_RULES.forEach(rule => {
+          if (rule.keys.some(k => phrase.includes(k))) {
+            rule.tags.forEach(enTag => {
+              if (!extracted.has(enTag)) extracted.set(enTag, phrase);
+            });
+            matchedDanbooru = true;
+          }
+        });
+
+        const normPhrase = phrase.toLowerCase();
+        let exactDbMatched = false;
+        TAG_DATABASE.forEach(cat => {
+          cat.subcategories.forEach(sub => {
+            sub.tags.forEach(tag => {
+              const cleanKo = tag.ko.replace(/\(.*?\)/g, '').trim().toLowerCase();
+              if (cleanKo === normPhrase) {
+                if (!extracted.has(tag.en)) extracted.set(tag.en, tag.ko);
+                exactDbMatched = true;
+              }
+            });
+          });
+        });
+
+        if (!exactDbMatched) {
+          if (!(matchedDanbooru && phrase.replace(/\s+/g, '').length <= 7)) {
+            const enTranslated = await translateKoreanToEnglish(phrase);
+            if (enTranslated && !extracted.has(enTranslated)) {
+              extracted.set(enTranslated, `번역: ${phrase}`);
+              translatedList.push(`"${phrase}" → ${enTranslated}`);
+            }
+          }
+        }
+      }
+
+      runBtn.disabled = false;
+      runBtn.textContent = '✨ 맞춤 태그 추출';
+
+      if (extracted.size === 0) {
+        return showToast('일치하는 단어를 찾지 못했습니다.');
+      }
+
+      let added = 0;
+      extracted.forEach((ko, en) => {
+        if (addUniqueTag(en, ko)) added++;
+      });
+
+      renderTagSections();
+      updateSelectedUI();
+
+      if (translatedList.length > 0) {
+        showToast(`🌐 자동 영문 변환됨: ${translatedList.join(' / ')}`, 4500);
+      } else {
+        showToast(`✨ ${added}개의 맞춤 태그를 추출해 추가했습니다!`);
+      }
+    }
+
+    function renderCategoryTabs() {
+      document.getElementById('categoryTabs').innerHTML = TAG_DATABASE.map(cat => {
+        const isActive = !state.searchQuery && state.activeCategory === cat.id;
+        return `<button type="button" class="main-tab-btn ${isActive ? 'active' : ''}" onclick="selectCategory('${cat.id}')">${cat.name}</button>`;
+      }).join('');
+    }
+
+    function renderSubCategoryBar() {
+      const subBar = document.getElementById('subCategoryBar');
+      if (state.searchQuery) {
+        subBar.innerHTML = `<span style="font-size:12px; color:#fda4af; padding:3px 0;">🔍 "${escapeHTML(state.searchQuery)}" 검색 결과</span>`;
+        return;
+      }
+      const cat = TAG_DATABASE.find(c => c.id === state.activeCategory);
+      if (!cat) return;
+      const total = cat.subcategories.reduce((acc, s) => acc + s.tags.length, 0);
+      let html = `<button type="button" class="sub-tab-btn ${state.activeSubCategory === 'all' ? 'active' : ''}" onclick="selectSubCategory('all')">전체 (${total})</button>`;
+      cat.subcategories.forEach(sub => {
+        html += `<button type="button" class="sub-tab-btn ${state.activeSubCategory === sub.id ? 'active' : ''}" onclick="selectSubCategory('${sub.id}')">${sub.name} (${sub.tags.length})</button>`;
+      });
+      subBar.innerHTML = html;
+    }
+
+    function selectCategory(id) {
+      state.activeCategory = id;
+      state.activeSubCategory = 'all';
+      state.openDropdownId = '';
+      if (state.searchQuery) { clearSearch(); return; }
+      renderCategoryTabs();
+      renderSubCategoryBar();
+      renderTagSections();
+    }
+
+    function selectSubCategory(id) {
+      state.activeSubCategory = id;
+      state.openDropdownId = '';
+      renderSubCategoryBar();
+      renderTagSections();
+    }
+
+    function renderTagSections() {
+      const container = document.getElementById('tagsContainer');
+      const emptyState = document.getElementById('emptySearchState');
+      let list = [];
+
+      if (state.searchQuery) {
+        TAG_DATABASE.forEach(cat => {
+          cat.subcategories.forEach(sub => {
+            const matched = sub.tags.filter(t => t.en.toLowerCase().includes(state.searchQuery) || t.ko.toLowerCase().includes(state.searchQuery));
+            if (matched.length) list.push({ title: `${cat.name} › ${sub.name}`, tags: matched, catId: cat.id, subId: sub.id });
+          });
+        });
+      } else {
+        const cat = TAG_DATABASE.find(c => c.id === state.activeCategory);
+        if (cat) {
+          const subs = state.activeSubCategory === 'all' ? cat.subcategories : cat.subcategories.filter(s => s.id === state.activeSubCategory);
+          subs.forEach(sub => list.push({ title: sub.name, tags: sub.tags, catId: cat.id, subId: sub.id }));
+        }
+      }
+
+      if (!list.length) {
+        container.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+
+      container.innerHTML = list.map(sec => `
+        <section class="tag-section">
+          <div class="section-header">
+            <div class="section-title-group">
+              <div class="section-title"><span>${sec.title}</span><span class="section-count">(${sec.tags.length})</span></div>
+              ${renderSectionColorControl(sec.catId, sec.subId)}
+            </div>
+          </div>
+          <div class="tags-grid">
+            ${sec.tags.map(tag => {
+              const sel = state.selectedTags.some(item => item.baseEn === tag.en || item.en.toLowerCase() === tag.en.toLowerCase());
+              return `<button type="button" class="tag-btn ${sel ? 'selected' : ''}" data-en="${escapeHTML(tag.en)}" data-ko="${escapeHTML(tag.ko)}" data-cat="${sec.catId}" data-sub="${sec.subId}" onclick="toggleTagFromBtn(this)">
+                <div class="tag-ko-row"><span class="tag-ko">${escapeHTML(tag.ko)}</span>${sel ? '<span class="tag-check">✓</span>' : ''}</div>
+                <span class="tag-en">${escapeHTML(tag.en)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function toggleTagFromBtn(btn) {
+      const rawEn = btn.getAttribute('data-en');
+      const rawKo = btn.getAttribute('data-ko');
+      const catId = btn.getAttribute('data-cat');
+      const subId = btn.getAttribute('data-sub');
+
+      let finalEn = rawEn;
+      let finalKo = rawKo;
+
+      if (catId === 'lingerie' || subId === 'kemono' || subId === 'fluids') {
+        const pickedColor = state.sectionColors[subId] || '';
+        if (pickedColor) {
+          const strippedEn = rawEn.replace(/^(black|white|grey|silver|gold|red|crimson|blue|navy|light blue|green|emerald|purple|pink|brown|beige)\s+/i, '');
+          finalEn = `${pickedColor} ${strippedEn}`;
+          const colorObj = COLOR_PALETTE.find(c => c.id === pickedColor);
+          finalKo = colorObj ? `${colorObj.ko} · ${rawKo}` : rawKo;
+        }
+      }
+
+      const usedHolding = state.holdingMode && rawEn !== 'holding';
+      if (usedHolding) {
+        finalEn = `holding ${finalEn.replace(/^holding\s+/i, '')}`;
+        finalKo = `쥐기 · ${finalKo}`;
+      }
+
+      const usedGender = state.genderMod && !/^(male|female)\s+/i.test(finalEn);
+      if (usedGender) {
+        const gLabel = state.genderMod === 'male' ? '남성' : '여성';
+        finalEn = `${state.genderMod} ${finalEn}`;
+        finalKo = `${gLabel} · ${finalKo}`;
+      }
+
+      const idx = state.selectedTags.findIndex(t => t.en.toLowerCase() === finalEn.toLowerCase());
+      if (idx > -1) {
+        state.selectedTags.splice(idx, 1);
+      } else {
+        state.selectedTags.push({ en: finalEn, ko: finalKo, baseEn: rawEn, weight: 1.0 });
+        if (state.sectionColors[subId]) {
+          state.sectionColors[subId] = '';
+        }
+        if (usedHolding || usedGender) {
+          if (usedHolding) state.holdingMode = false;
+          if (usedGender) state.genderMod = '';
+          syncModChecksUI();
+        }
+      }
+
+      renderTagSections();
+      updateSelectedUI();
+    }
+
+    function handleCustomTagSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('customTagInput');
+      const parts = input.value.trim().split(',').map(s => s.trim()).filter(Boolean);
+      if (!parts.length) return;
+      let added = 0;
+      parts.forEach(p => {
+        if (addUniqueTag(p, '직접 입력')) added++;
+      });
+      input.value = '';
+      renderTagSections();
+      updateSelectedUI();
+      showToast(added ? `${added}개 추가됨` : '이미 선택된 태그입니다.');
+    }
+
+    function adjustWeight(i, d) {
+      const item = state.selectedTags[i];
+      if (!item) return;
+      item.weight = Math.min(2.0, Math.max(0.5, Math.round((item.weight + d) * 10) / 10));
+      updateSelectedUI();
+    }
+
+    function moveTag(i, dir) {
+      const t = i + dir;
+      if (t < 0 || t >= state.selectedTags.length) return;
+      [state.selectedTags[i], state.selectedTags[t]] = [state.selectedTags[t], state.selectedTags[i]];
+      updateSelectedUI();
+    }
+
+    function removeSelectedTag(i) {
+      state.selectedTags.splice(i, 1);
+      renderTagSections();
+      updateSelectedUI();
+    }
+
+    function clearAllTags() {
+      state.selectedTags = [];
+      state.sectionColors = {};
+      state.holdingMode = false;
+      state.genderMod = '';
+      state.openDropdownId = '';
+      syncModChecksUI();
+      renderTagSections();
+      updateSelectedUI();
+    }
+
+    function applyPreset() {
+      ['intricate details', 'absurdres', 'best quality', 'masterpiece'].forEach(p => {
+        if (!state.selectedTags.some(t => t.en === p)) state.selectedTags.unshift({ en: p, ko: '품질', baseEn: p, weight: 1.0 });
+      });
+      renderTagSections();
+      updateSelectedUI();
+      showToast('기본 고품질 태그 추가됨');
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      state.searchQuery = '';
+      state.openDropdownId = '';
+      document.getElementById('clearSearchBtn').style.display = 'none';
+      renderCategoryTabs();
+      renderSubCategoryBar();
+      renderTagSections();
+    }
+
+    function updateSelectedUI() {
+      const list = document.getElementById('selectedTagsList');
+      document.getElementById('selectedCountBadge').textContent = `${state.selectedTags.length}개`;
+      if (!state.selectedTags.length) {
+        list.innerHTML = `<span class="empty-chips-msg">위 목록에서 태그를 클릭하거나 구도 프리셋을 선택하세요.</span>`;
+        updatePromptOutput();
+        return;
+      }
+      list.innerHTML = state.selectedTags.map((item, idx) => {
+        const hasW = item.weight !== 1.0;
+        const label = hasW ? `(${item.en}:${item.weight.toFixed(1)})` : item.en;
+        return `<div class="chip ${hasW ? 'weighted' : ''}">
+          <button type="button" class="chip-mini-btn" onclick="moveTag(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>◀</button>
+          <span class="chip-text">${escapeHTML(label)}</span>
+          <button type="button" class="chip-mini-btn" onclick="adjustWeight(${idx}, -0.1)">-</button>
+          <button type="button" class="chip-mini-btn" onclick="adjustWeight(${idx}, 0.1)">+</button>
+          <button type="button" class="chip-mini-btn" onclick="moveTag(${idx}, 1)" ${idx === state.selectedTags.length - 1 ? 'disabled' : ''}>▶</button>
+          <button type="button" class="chip-del-btn" onclick="removeSelectedTag(${idx})">✕</button>
+        </div>`;
+      }).join('');
+      updatePromptOutput();
+    }
+
+    function updatePromptOutput() {
+      let sep = document.getElementById('separatorSelect').value;
+      if (sep === 'NEWLINE') sep = String.fromCharCode(10);
+      document.getElementById('finalPromptTextarea').value = state.selectedTags.map(item =>
+        item.weight === 1.0 ? item.en : `(${item.en}:${item.weight.toFixed(1)})`
+      ).join(sep);
+    }
+
+    async function copyPromptToClipboard() {
+      const text = document.getElementById('finalPromptTextarea').value;
+      if (!text.trim()) return showToast('먼저 태그를 선택해주세요!');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return showToast('프롬프트가 복사되었습니다!');
+        }
+      } catch (e) {}
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      temp.setSelectionRange(0, 999999);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(ok ? '프롬프트가 복사되었습니다!' : '아래 창을 길게 눌러 복사하세요.');
+    }
+
+    function initApp() {
+      let total = 0;
+      TAG_DATABASE.forEach(c => c.subcategories.forEach(s => total += s.tags.length));
+      document.getElementById('totalTagCountBadge').textContent = `${total} TAGS`;
+      renderTemplateMenu();
+      renderCategoryTabs();
+      renderSubCategoryBar();
+      renderTagSections();
+      updateSelectedUI();
+      initDockResizer();
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim().toLowerCase();
+        state.openDropdownId = '';
+        document.getElementById('clearSearchBtn').style.display = state.searchQuery ? 'block' : 'none';
+        renderCategoryTabs();
+        renderSubCategoryBar();
+        renderTagSections();
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
